@@ -20,7 +20,7 @@ int main(void) {
     printf(" Hard       (1-100, 3 attempts)\n");
     printf("Select (1-3): ");
     
-    if (scanf("%d\n", &difficulty) != 1) {
+    if (scanf("%d", &difficulty) != 1) {
         printf("Invalid input.\n");
         return 1;
     }

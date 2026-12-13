@@ -22,7 +22,7 @@ int play_game(int max_num, int attempts) {
                     return -1;
                 }
 
-                while ((ch = getchar()) != "\n" && ch != EOF) {   
+                while ((ch = getchar()) != '\n' && ch != EOF) {   
                 }
             }
             else {
