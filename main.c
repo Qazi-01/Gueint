@@ -10,6 +10,7 @@ int main(void) {
     printf("\n");
     printf("You have 7 attempts to guess the\nnumber(1-100), make them count!\n");
 
+    int level = 1;
     int secret;
     srand(time(NULL));
     secret = (rand() % 100) + 1;
@@ -17,17 +18,18 @@ int main(void) {
     int guess;
     int irtn;
     int ch;
-    for (int i = 0; i < 7; i++) {
-        irtn = 0;
-        while (irtn != 1) {
-            printf("Guess the number(%d/7): ", i + 1);
-            irtn = scanf("%d", &guess);
+    if (level == 1);
+        for (int i = 0; i < 7; i++) {
+            irtn = 0;
+            while (irtn != 1) {
+                printf("Guess the number(%d/7): ", i + 1);
+                irtn = scanf("%d", &guess);
 
-            if (irtn != 1) {
-                if (irtn == EOF) {
-                    return 1;
-                }
-                while ((ch = getchar()) != '\n' && ch != EOF) {
+                if (irtn != 1) {
+                    if (irtn == EOF) {
+                        return 1;
+                    }
+                    while ((ch = getchar()) != '\n' && ch != EOF) {
                 }
             }
             else {
@@ -49,4 +51,8 @@ int main(void) {
 
     printf("You lost :(\n");
     return 0;
+}
+
+int difficulty(void) {
+    diff = scanf("")
 }
