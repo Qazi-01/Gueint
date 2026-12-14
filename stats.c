@@ -77,10 +77,10 @@ void display_stats(const Stats *stats) {
     }
 
     printf("\n========== Statistics ==========\n");
-    printf("\nGames played:             %d\n", stats->total_games);
+    printf("\nGames played:               %d\n", stats->total_games);
     printf("Wins:                       %d\n", stats->wins);
     printf("Losses:                     %d\n", stats->losses);
-    printf("Win rate:                   %.1f%%\n", win_rate);
+    printf("Win rate:                 %.1f%%\n", win_rate);
     printf("\nGames by difficulty:\n");
     printf("Easy:                       %d\n", stats->easy_games);
     printf("Medium:                     %d\n", stats->medium_games);
