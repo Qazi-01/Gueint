@@ -93,5 +93,5 @@ void display_stats(const Stats *stats) {
         printf("\nBest win: none yet :(\n");
     }
     
-    printf("================================\n");
+    printf("\n================================\n");
 }
