@@ -34,8 +34,6 @@ int main(void) {
             return 1;
         }
 
-        printf("");
-
         if (difficulty == 1) {
             max_num = 50;
             attempts = 7;
