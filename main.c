@@ -16,6 +16,8 @@ int main(void) {
     int play_again = 1;
     int result;
 
+    srand(time(NULL));
+
     while (play_again == 1) {
         printf("Difficulties:\n");
         printf(" Easy       (1-50,  7 attempts)\n");
@@ -45,7 +47,6 @@ int main(void) {
             return -1;
         }
 
-        srand(time(NULL));
         result = play_game(max_num, attempts);
 
         if (result == -1) {
