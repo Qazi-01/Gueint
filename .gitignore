@@ -55,5 +55,5 @@ dkms.conf
 *.dwo
 
 # game files
-*.gueint
-*.stats.txt
+gueint
+stats.txt

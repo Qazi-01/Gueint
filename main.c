@@ -18,7 +18,7 @@ int main(void) {
     int play_again = 1;
     int result;
 
-    Stats *stats;
+    Stats stats;
     load_stats(&stats);
     srand(time(NULL));
 
