@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include "game.h"
+#include "stats.h"
 
 int main(void) {
     printf("__________________________________\n");
@@ -13,9 +14,12 @@ int main(void) {
     int difficulty;
     int max_num;
     int attempts;
+    int used_attempts;
     int play_again = 1;
     int result;
 
+    Stats *stats;
+    load_stats(&stats);
     srand(time(NULL));
 
     while (play_again == 1) {
@@ -26,7 +30,7 @@ int main(void) {
         printf("Select (1-3): ");
         
         if (scanf("%d", &difficulty) != 1) {
-            printf("Invalid input.\n");
+            printf("Invalid input :(\n");
             return 1;
         }
 
@@ -45,16 +49,18 @@ int main(void) {
             attempts = 3;
         }
         else {
-            printf("Invalid difficulty selection.\n");
+            printf("Invalid difficulty selection :(\n");
             return -1;
         }
 
-        result = play_game(max_num, attempts);
+        result = play_game(max_num, attempts, &used_attempts);
 
         if (result == -1) {
-            printf("\nGame interrupted.\n");
+            printf("\nGame interrupted :(\n");
             return 1;
         }
+
+        record_game(&stats, difficulty, result, used_attempts);
 
         printf("Play again? (1 = Yes, 0 = Exit): ");
         if (scanf("%d", &play_again) != 1) {
@@ -68,6 +74,7 @@ int main(void) {
         }
     }
 
+    display_stats(&stats);
     printf("\nThanks for playing GUEINT!\n");
     return 0;
 }
