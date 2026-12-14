@@ -12,9 +12,9 @@ int play_game(int max_num, int attempts) {
 
     for (int i = 0; i < attempts; i++) {
         irtn = 0;
-        printf("Guess the number (%d/%d): ", i + 1, attempts);
-        fflush(stdout);
         while (irtn != 1) {
+            printf("Guess the number (%d/%d): ", i + 1, attempts);
+            fflush(stdout);
             irtn = scanf("%d", &guess);
 
             if (irtn != 1) {
@@ -26,7 +26,13 @@ int play_game(int max_num, int attempts) {
                 }
             }
             else {
-                break;
+                if (guess < 1 || guess > max_num) {
+                    printf("Invalid guess! Enter a number between 1 and %d.\n", max_num);
+                    irtn = 0;
+                }
+                else {
+                    break;
+                }
             }
         }
 

@@ -13,42 +13,58 @@ int main(void) {
     int difficulty;
     int max_num;
     int attempts;
+    int play_again = 1;
+    int result;
 
-    printf("Difficulties:\n");
-    printf(" Easy       (1-50,  7 attempts)\n");
-    printf(" Medium     (1-75,  5 attempts)\n");
-    printf(" Hard       (1-100, 3 attempts)\n");
-    printf("Select (1-3): ");
-    
-    if (scanf("%d", &difficulty) != 1) {
-        printf("Invalid input.\n");
-        return 1;
+    while (play_again == 1) {
+        printf("Difficulties:\n");
+        printf(" Easy       (1-50,  7 attempts)\n");
+        printf(" Medium     (1-75,  5 attempts)\n");
+        printf(" Hard       (1-100, 3 attempts)\n");
+        printf("Select (1-3): ");
+        
+        if (scanf("%d", &difficulty) != 1) {
+            printf("Invalid input.\n");
+            return 1;
+        }
+
+        if (difficulty == 1) {
+            max_num = 50;
+            attempts = 7;
+        }
+        else if (difficulty == 2) {
+            max_num = 75;
+            attempts = 5;
+        }
+        else if (difficulty == 3) {
+            max_num = 100;
+            attempts = 3;
+        }
+        else {
+            printf("Invalid difficulty selection.\n");
+            return -1;
+        }
+
+        srand(time(NULL));
+        result = play_game(max_num, attempts);
+
+        if (result == -1) {
+            printf("\nGame interrupted.\n");
+            return 1;
+        }
+
+        printf("Play again? (1 = Yes, 0 = Exit): ");
+        if (scanf("%d", &play_again) != 1) {
+            printf("Invalid input. Exiting game...\n");
+            return 1;
+        }
+
+        if (play_again != 0 && play_again != 1) {
+            printf("Invalid choice. Exiting game...\n");
+            return 1;
+        }
     }
 
-    if (difficulty == 1) {
-        max_num = 50;
-        attempts = 7;
-    }
-    else if (difficulty == 2) {
-        max_num = 75;
-        attempts = 5;
-    }
-    else if (difficulty == 3) {
-        max_num = 100;
-        attempts = 3;
-    }
-    else {
-        printf("Invalid difficulty selection.\n");
-        return -1;
-    }
-
-    srand(time(NULL));
-    int result = play_game(max_num, attempts);
-
-    if (result == -1) {
-        printf("\nGame interrupted.\n");
-        return -1;
-    }
-
+    printf("\nThanks for playing GUEINT!\n");
     return 0;
 }
